@@ -24,14 +24,16 @@ export function buatKlien(params = {}, config = {}) {
   const base = String(config.api_base || window.location.origin).replace(/\/$/, '');
   const mode = () => String(config.mode || baca(`app_act-env-mode:${tenant}`) || 'LIVE').toUpperCase();
 
-  async function ambil(jalur) {
+  async function ambil(jalur, opsi = {}) {
     if (!params.token) throw new GalatApi('sesi', 'Token login belum diterima dari form. Muat ulang halaman.');
     if (!tenantId) throw new GalatApi('konfigurasi', 'ID workspace tidak ditemukan. Isi tenant_id di konfigurasi field.');
     let res;
     try {
       res = await fetch(`${base}/api/v1/report/${encodeURIComponent(tenantId)}${jalur}`, {
+        ...opsi,
         headers: {
           Accept: 'application/json',
+          'Content-Type': 'application/json',
           Authorization: `Bearer ${params.token}`,
           'x-active-tenant': tenant,
           'x-act-env': mode(),
@@ -53,6 +55,15 @@ export function buatKlien(params = {}, config = {}) {
 
   return {
     mode,
+    // Menjalankan question (query tersimpan di Analytics). Anggota biasa bisa membaca lewat jalur ini
+    // bila question berada di dashboard yang izinnya terbuka untuk mereka.
+    async question(questionId, dashboardId, parameters = {}) {
+      const body = { parameters };
+      if (dashboardId) body.dashboard_id = Number(dashboardId);
+      const isi = await ambil(`/question/${encodeURIComponent(questionId)}/execute-query`, { method: 'POST', body: JSON.stringify(body) });
+      const r = isi?.data?.results ?? isi?.data?.rows ?? isi?.data;
+      return Array.isArray(r) ? r : [];
+    },
     // Mengambil semua baris yang cocok, per 500, paling banyak 5.000 baris.
     async baris(tabel, filter = {}, urut = {}) {
       const hasil = [];

@@ -24,7 +24,9 @@ Konfigurasi tambahan (`additional_mfe_config`):
 
 | Kunci | Wajib | Isi |
 |---|---|---|
-| `tabel` | ya | Nama Database Table |
+| `tabel` | ya* | Nama Database Table, dibaca lewat API baris (hanya Owner/Admin SOP) |
+| `question_id`, `dashboard_id` | ya* | Sumber pengganti `tabel`: question Analytics yang dijalankan dengan token pengguna. Anggota biasa bisa membaca bila question ada di dashboard yang izinnya terbuka untuk mereka. `filter` lalu disaring di browser |
+| `parameter` | tidak | Parameter question, mis. `{"status": "DRAFT"}` |
 | `kolom_nilai` | tidak | Kolom yang disimpan ke field ini (bawaan `id`) |
 | `kolom_label` | tidak | Kolom atau templat teks pilihan, misalnya `{kode} · {nama}` |
 | `kolom_info` | tidak | Daftar kolom yang ditampilkan sebagai rincian, misalnya `["nomor_kontrak", "nilai"]` |
@@ -39,6 +41,8 @@ Konfigurasi tambahan (`additional_mfe_config`):
 | `tenant_id`, `mode`, `api_base` | tidak | Hanya bila nilai dari App tidak terbaca |
 
 Bila field diberi aturan **Required**, form menolak dikirim selama belum ada pilihan.
+
+\* Isi salah satu: `tabel` atau `question_id`. API baris Database Table hanya bisa dipanggil Owner/Admin SOP, jadi untuk form yang diisi anggota biasa pakai sumber question.
 
 ## Pengembangan
 

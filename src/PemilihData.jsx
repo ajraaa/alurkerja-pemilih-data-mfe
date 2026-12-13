@@ -46,16 +46,21 @@ export default function PemilihData(semua) {
   const token = alurkerjaParams.token;
   const tenant = alurkerjaParams.activeTenant;
   const klien = useMemo(() => buatKlien({ token, activeTenant: tenant }, cfg.raw), [token, tenant, cfg.raw]);
-  const kunciFilter = JSON.stringify([cfg.tabel, cfg.filter, cfg.urut]);
+  const kunciFilter = JSON.stringify([cfg.tabel, cfg.questionId, cfg.dashboardId, cfg.parameter, cfg.filter, cfg.urut]);
 
   useEffect(() => {
-    if (!cfg.tabel) {
-      setStatus({ memuat: false, galat: 'Nama tabel belum diisi di konfigurasi field (kunci "tabel").' });
+    if (!cfg.tabel && !cfg.questionId) {
+      setStatus({ memuat: false, galat: 'Sumber data belum diisi di konfigurasi field (kunci "tabel" atau "question_id").' });
       return undefined;
     }
     let aktif = true;
     setStatus({ memuat: true, galat: null });
-    klien.baris(cfg.tabel, cfg.filter, cfg.urut)
+    // Sumber question: saringan filter dijalankan di sini; sumber tabel: diteruskan ke API.
+    const cocok = (b) => Object.entries(cfg.filter).every(([k, v]) => String(b?.[k] ?? '') === String(v));
+    const muat = cfg.questionId
+      ? klien.question(cfg.questionId, cfg.dashboardId, cfg.parameter).then((rows) => rows.filter(cocok))
+      : klien.baris(cfg.tabel, cfg.filter, cfg.urut);
+    muat
       .then((r) => { if (aktif) { setBaris(r); setStatus({ memuat: false, galat: null }); } })
       .catch((e) => { if (aktif) setStatus({ memuat: false, galat: e.message || String(e) }); });
     return () => { aktif = false; };

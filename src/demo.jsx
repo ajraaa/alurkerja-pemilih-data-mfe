@@ -14,6 +14,10 @@ const mode = new URLSearchParams(window.location.search).get('mode');
 window.fetch = async (url) => {
   await new Promise((r) => setTimeout(r, 300));
   if (mode === 'tolak') return new Response(JSON.stringify({ success: false, message: 'Unauthorized' }), { status: 401 });
+  if (/execute-query/.test(String(url))) {
+    const rows = mode === 'kosong' ? [] : BARIS;
+    return new Response(JSON.stringify({ success: true, data: { results: rows } }), { status: 200 });
+  }
   const q = new URL(String(url), window.location.origin).searchParams;
   const rows = BARIS.filter((b) => [...q].every(([k, v]) => ['page', 'limit', '_sort', '_order'].includes(k) || String(b[k]) === v));
   const data = mode === 'kosong' ? [] : rows;
@@ -54,7 +58,7 @@ function Halaman() {
     label: { en: 'Project', id: 'Project' },
     constraints: { required: true },
     additional_mfe_config: {
-      tabel: 'contoh_project',
+      ...(new URLSearchParams(window.location.search).get('sumber') === 'question' ? { question_id: '1', dashboard_id: '1' } : { tabel: 'contoh_project' }),
       kolom_nilai: 'kode',
       kolom_label: '{kode} · {nama}',
       kolom_info: ['mitra', 'nomor_kontrak', 'nilai'],

@@ -26,6 +26,9 @@ export function bacaConfig(item) {
   const isiField = keObjek(c.isi_field) || {};
   return {
     tabel: String(c.tabel || '').trim(),
+    questionId: c.question_id ? String(c.question_id).trim() : '',
+    dashboardId: c.dashboard_id ? String(c.dashboard_id).trim() : '',
+    parameter: keObjek(c.parameter) || {},
     kolomNilai: String(c.kolom_nilai || 'id'),
     kolomLabel: String(c.kolom_label || c.kolom_nilai || 'id'),
     kolomInfo: keDaftar(c.kolom_info),
