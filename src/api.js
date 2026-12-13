@@ -58,7 +58,10 @@ export function buatKlien(params = {}, config = {}) {
     // Menjalankan question (query tersimpan di Analytics). Anggota biasa bisa membaca lewat jalur ini
     // bila question berada di dashboard yang izinnya terbuka untuk mereka.
     async question(questionId, dashboardId, parameters = {}) {
-      const body = { parameters };
+      // Format API: array [{ name, default_value }] (sama dengan yang dipakai dashboard App).
+      const daftar = Array.isArray(parameters) ? parameters
+        : Object.entries(parameters || {}).map(([name, v]) => ({ name, default_value: String(v) }));
+      const body = { parameters: daftar };
       if (dashboardId) body.dashboard_id = Number(dashboardId);
       const isi = await ambil(`/question/${encodeURIComponent(questionId)}/execute-query`, { method: 'POST', body: JSON.stringify(body) });
       const r = isi?.data?.results ?? isi?.data?.rows ?? isi?.data;
