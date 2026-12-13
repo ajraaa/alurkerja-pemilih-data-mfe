@@ -28,6 +28,7 @@ Konfigurasi tambahan (`additional_mfe_config`):
 | `kolom_nilai` | tidak | Kolom yang disimpan ke field ini (bawaan `id`) |
 | `kolom_label` | tidak | Kolom atau templat teks pilihan, misalnya `{kode} · {nama}` |
 | `kolom_info` | tidak | Daftar kolom yang ditampilkan sebagai rincian, misalnya `["nomor_kontrak", "nilai"]` |
+| `judul_kolom` | tidak | Judul rincian per kolom, misalnya `{"nomor_kontrak": "Nomor Kontrak"}` |
 | `filter` | tidak | Saringan kesamaan, misalnya `{"status": "DRAFT"}`. Diteruskan ke API, jadi kolomnya harus ada di tabel |
 | `kecualikan_terisi` | tidak | Kolom yang membuat baris disembunyikan bila sudah terisi, misalnya `instance_id` |
 | `isi_field` | tidak | Peta field form ke kolom, misalnya `{"namaProject": "nama"}` |

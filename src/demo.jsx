@@ -58,6 +58,7 @@ function Halaman() {
       kolom_nilai: 'kode',
       kolom_label: '{kode} · {nama}',
       kolom_info: ['mitra', 'nomor_kontrak', 'nilai'],
+      judul_kolom: { nomor_kontrak: 'Nomor Kontrak', nilai: 'Nilai (Rp)' },
       filter: { status: 'DRAFT' },
       kecualikan_terisi: 'instance',
       isi_field: { namaProject: 'nama', nomorKontrak: 'nomor_kontrak', jenisMitra: 'mitra' },

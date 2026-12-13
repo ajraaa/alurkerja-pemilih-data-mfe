@@ -149,7 +149,7 @@ export default function PemilihData(semua) {
           {terpilih && info(terpilih).length > 0 && (
             <dl className="pdx-info">
               {info(terpilih).map((k) => (
-                <div key={k}><dt>{judulKolom(k)}</dt><dd>{tampil(terpilih[k])}</dd></div>
+                <div key={k}><dt>{judulKolom(k, cfg.judulKolom)}</dt><dd>{tampil(terpilih[k])}</dd></div>
               ))}
             </dl>
           )}

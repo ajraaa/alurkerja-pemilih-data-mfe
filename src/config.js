@@ -32,6 +32,7 @@ export function bacaConfig(item) {
     filter: keFilter(c.filter),
     kecualikanTerisi: keDaftar(c.kecualikan_terisi),
     isiField: Object.fromEntries(Object.entries(isiField).map(([f, k]) => [String(f), String(k)])),
+    judulKolom: keObjek(c.judul_kolom) || {},
     urut: { kolom: c.urut ? String(c.urut) : '', arah: String(c.urutan || 'asc') },
     placeholder: c.placeholder ? String(c.placeholder) : 'Cari lalu pilih…',
     pesanKosong: c.pesan_kosong ? String(c.pesan_kosong) : 'Belum ada data yang bisa dipilih.',
@@ -55,6 +56,6 @@ export function isiTemplate(tpl, baris) {
 
 export const bolehDipilih = (baris, cfg) => cfg.kecualikanTerisi.every((k) => kosong(baris?.[k]));
 
-export const judulKolom = (k) => k.replace(/_/g, ' ').replace(/^\w/, (h) => h.toUpperCase());
+export const judulKolom = (k, peta = {}) => peta[k] || k.replace(/_/g, ' ').replace(/^\w/, (h) => h.toUpperCase());
 
 export { kosong };
